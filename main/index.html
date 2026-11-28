@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEHIHI · Edge AI Finals 2026</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #fff;
+      --fg: #151b26;
+      --mute: #5c667a;
+      --line: #d8dee8;
+      --acc: #0b57d0;
+      --acc2: #0f766e;
+      --ok: #137333;
+      --err: #c5221f;
+      --media: #e6eaf0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font: 15px/1.45 system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    header .tele {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    main {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 980px) {
+      main {
+        grid-template-columns: 1.05fr 1.15fr 0.95fr;
+      }
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h2 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--mute);
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .media {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: contain;
+      background: var(--media);
+      border-radius: 8px;
+    }
+
+    .media-box {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--media);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .media-box>.media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .media-box>.hint {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--mute);
+      font-size: 13px;
+      pointer-events: none;
+      text-align: center;
+      padding: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg);
+      margin: 10px 0 4px;
+    }
+
+    input[type=text] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      font: 15.5px system-ui, sans-serif;
+    }
+
+    input[type=text]:focus {
+      outline: none;
+      border-color: var(--acc);
+    }
+
+    .upload-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .upload-bar input[type=file] {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 99px;
+      background: #eef2ff;
+      color: #1e40af;
+      border: 1px solid #c7d2fe;
+      cursor: pointer;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--acc);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.primary {
+      padding: 11px 16px;
+      font-size: 14.5px;
+      flex: 1;
+    }
+
+    button.teal {
+      background: var(--acc2);
+      padding: 11px 16px;
+      font-size: 14.5px;
+      flex: 1;
+    }
+
+    button.ghost {
+      background: #f8fafc;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--acc);
+      min-width: 62px;
+      text-align: right;
+    }
+
+    .msg {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 8px;
+      min-height: 1.3em;
+    }
+
+    .err {
+      color: var(--err) !important;
+      font-weight: 600;
+    }
+
+    .ans-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+
+    .ans-box .ans {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .lat-banner {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .lat-banner b {
+      color: var(--ok);
+      font-size: 15.5px;
+    }
+
+    .lat-sub {
+      font-size: 12.5px;
+      color: var(--mute);
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    td,
+    th {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--mute);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .hist-item {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .hist-item b {
+      color: var(--fg);
+    }
+
+    footer {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 4px 16px 16px;
+      font-size: 12px;
+      color: var(--mute);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>GEHIHI · ESP32-S3 Edge AI Finals</h1>
+    <div class="tele" id="tele">Đang đọc trạng thái thiết bị...</div>
+  </header>
+
+  <main>
+    <!-- Column 1: Image Upload + Question + Run Controls -->
+    <section>
+      <h2>1. Ảnh đầu vào (Upload từ máy hoặc Camera OV7670)</h2>
+      <div class="media-box">
+        <canvas id="orig" class="media"></canvas>
+        <div class="hint" id="origHint">Chọn ảnh từ máy tính để test (/run)<br>hoặc bấm nút Hỏi Camera OV7670 (/ask)</div>
+      </div>
+
+      <label for="file">📂 Tải ảnh từ máy tính lên hỏi trực tiếp trên ESP32-S3:</label>
+      <div class="upload-bar">
+        <input id="file" type="file" accept="image/*">
+        <button id="clearImg" class="ghost" type="button" hidden>✕ Xóa ảnh</button>
+      </div>
+
+      <label for="q">💬 Câu hỏi tiếng Việt (không dấu, có dấu hoặc teencode):</label>
+      <input id="q" type="text" autocomplete="off" placeholder="VD: co bao nhieu xe do choi trong anh">
+      <div class="chips">
+        <span class="chip" data-q="liet ke cac loai do vat co trong anh">Liệt kê (không dấu)</span>
+        <span class="chip" data-q="co tat ca bao nhieu do vat tren ban">Đếm tổng</span>
+        <span class="chip" data-q="co bao nhieu xe do choi trong hinh">Đếm xe đồ chơi</span>
+        <span class="chip" data-q="vi tri cua con chuot nam o dau">Vị trí chuột</span>
+        <span class="chip" data-q="co chai nuoc nao tren ban khong">Kiểm tra chai nước</span>
+        <span class="chip" data-q="cai coc tren ban mau gi">Hỏi màu (OOS)</span>
+      </div>
+
+      <div class="row">
+        <button id="runUpload" class="teal" disabled>🖼️ Hỏi Ảnh Upload (/run)</button>
+        <button id="runAsk" class="primary">📸 Run · Hỏi Camera OV7670 (/ask)</button>
+        <span class="timer" id="stopwatch">0.00 s</span>
+      </div>
+      <div class="msg" id="status">Sẵn sàng. Chọn file ảnh để chạy /run hoặc bấm Hỏi Camera OV7670 để chạy /ask.</div>
+    </section>
+
+    <!-- Column 2: Detection Bounding Boxes + Answer + Mandatory Competition Telemetry -->
+    <section>
+      <h2>2. Kết quả nhận diện &amp; Trả lời</h2>
+      <div class="media-box">
+        <canvas id="cv" class="media"></canvas>
+        <div class="hint" id="cvHint">Chưa chạy suy luận</div>
+      </div>
+
+      <div class="ans-box">
+        <div style="font-size:12.5px;color:var(--mute)">Intent: <b id="intent" style="color:var(--acc)">–</b></div>
+        <div class="ans" id="answer">–</div>
+      </div>
+
+      <!-- Mandatory BTC Display: Total Latency (Detect + Intent) + Objects + Scores -->
+      <div class="lat-banner">
+        <div>Tổng Latency (Detect + Intent): <b id="latTotal">– ms</b></div>
+        <div class="lat-sub" id="latDetail">Detect: – ms · Intent: – ms · Chụp cam: – ms · End-to-End: – ms</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Đối tượng phát hiện</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="list">
+          <tr>
+            <td colspan="3">Chưa chạy</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Column 3: Live Camera Stream & History -->
+    <section>
+      <h2>3. Camera OV7670 Live (Cổng 81)</h2>
+      <div class="media-box" id="camBox">
+        <div class="hint" id="camHint">Stream mặc định TẮT để bảo toàn băng thông Wi-Fi.<br>Bấm "Bật Stream" khi cần căn
+          góc camera.</div>
+      </div>
+      <div class="row">
+        <button id="camOn" class="ghost" type="button">Bật Stream (≤5fps)</button>
+        <button id="camOff" class="ghost" type="button">Tắt Stream</button>
+        <button id="camShot" class="ghost" type="button">Lưu ảnh cam</button>
+      </div>
+
+      <h2 style="margin-top:14px">Nhật ký kiểm thử (<span id="histCount">0</span>)</h2>
+      <div id="hist" style="overflow-y:auto;max-height:290px">
+        <div class="msg">Chưa có lượt chạy nào.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <span id="modeFoot">Đội: Gehihi · ESP32-S3 Edge AI</span>
+    <span id="paramFoot">Tham số Detect / Intent: đang tải...</span>
+  </footer>
+
+  <script>
+    const W = 320, H = 240;
+    const COLORS = ['#e6194b', '#2e7d32', '#1565c0', '#ef6c00', '#7b1fa2', '#00838f', '#c2185b'];
+    const NAMES = ['bottle', 'cup', 'phone', 'book', 'mouse', 'box', 'toy_car'];
+    const $ = id => document.getElementById(id);
+    const origCv = $('orig'), origCtx = origCv.getContext('2d');
+    const cv = $('cv'), ctx = cv.getContext('2d');
+    let uploadImg = null;
+    let busy = false;
+    let timerId = null, tStart = 0;
+    const historyLog = [];
+
+    document.querySelectorAll('.chip').forEach(el => {
+      el.onclick = () => { $('q').value = el.dataset.q; $('q').focus(); };
+    });
+
+    const cam = new Image();
+    cam.className = 'media'; cam.crossOrigin = 'anonymous'; cam.hidden = true;
+    $('camBox').prepend(cam);
+
+    function stopStream() {
+      if (cam.src) {
+        cam.removeAttribute('src');
+        cam.hidden = true;
+        $('camHint').hidden = false;
+      }
+    }
+
+    $('camOn').onclick = () => {
+      cam.hidden = false; $('camHint').hidden = true;
+      cam.src = `http://${location.hostname}:81/stream?t=${Date.now()}`;
+    };
+    $('camOff').onclick = stopStream;
+    cam.onerror = () => { stopStream(); $('status').textContent = 'Không mở được stream camera (cổng 81).'; };
+
+    $('camShot').onclick = async () => {
+      try {
+        const r = await fetch(`http://${location.hostname}:81/capture?t=${Date.now()}`);
+        if (!r.ok) throw new Error('capture lỗi');
+        const b = await r.blob();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = `ov7670_${Date.now()}.jpg`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (e) {
+        $('status').className = 'msg err'; $('status').textContent = 'Lỗi lưu ảnh: ' + e.message;
+      }
+    };
+
+    function showPreviewImage(im) {
+      origCv.width = 640; origCv.height = 480;
+      origCtx.clearRect(0, 0, origCv.width, origCv.height);
+      origCtx.drawImage(im, 0, 0, origCv.width, origCv.height);
+      $('origHint').hidden = true;
+    }
+
+    $('file').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      const im = new Image();
+      im.onload = () => {
+        uploadImg = im;
+        $('runUpload').disabled = false;
+        $('clearImg').hidden = false;
+        showPreviewImage(im);
+        $('status').className = 'msg';
+        $('status').textContent = `Đã chọn ảnh "${f.name}" (${im.width}×${im.height}). Nhập câu hỏi rồi nhấn Enter hoặc "🖼️ Hỏi Ảnh Upload (/run)".`;
+      };
+      im.src = URL.createObjectURL(f);
+    };
+
+    $('clearImg').onclick = () => {
+      uploadImg = null;
+      $('file').value = '';
+      $('runUpload').disabled = true;
+      $('clearImg').hidden = true;
+      origCtx.clearRect(0, 0, origCv.width, origCv.height);
+      $('origHint').hidden = false;
+      $('status').className = 'msg';
+      $('status').textContent = 'Đã xóa ảnh upload. Nhấn Enter sẽ hỏi trực tiếp Camera OV7670 (/ask).';
+    };
+
+    function toAsciiQuery(raw) {
+      return raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .replace(/[^\x20-\x7e]/g, ' ').trim().slice(0, 500);
+    }
+
+    function drawDetections(sourceImg, dets) {
+      cv.width = 640; cv.height = 480;
+      $('cvHint').hidden = true;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if (sourceImg) ctx.drawImage(sourceImg, 0, 0, cv.width, cv.height);
+      ctx.lineWidth = 3; ctx.font = 'bold 16px system-ui, sans-serif';
+      for (const d of (dets || [])) {
+        const col = COLORS[Math.max(0, NAMES.indexOf(d.c)) % COLORS.length];
+        const [x1, y1, x2, y2] = [d.b[0] * cv.width, d.b[1] * cv.height, d.b[2] * cv.width, d.b[3] * cv.height];
+        ctx.strokeStyle = ctx.fillStyle = col;
+        ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+        const label = `${d.c} ${(d.s * 100).toFixed(1)}%`;
+        const tw = ctx.measureText(label).width + 10;
+        ctx.fillRect(x1, Math.max(0, y1 - 22), tw, 22);
+        ctx.fillStyle = '#fff';
+        ctx.fillText(label, x1 + 5, Math.max(16, y1 - 6));
+      }
+    }
+
+    function renderResult(j, e2eMs, questionText, bgImg, srcTag) {
+      drawDetections(bgImg, j.dets);
+      $('intent').textContent = j.intent || '–';
+      $('answer').textContent = j.answer || '(Chưa nhập câu hỏi)';
+      const totInfer = (j.ms_total !== undefined) ? j.ms_total : ((j.ms_det || 0) + (j.ms_intent || 0));
+      $('latTotal').textContent = `${totInfer} ms`;
+      const capPart = (j.ms_cap !== undefined) ? `${j.ms_cap} ms` : '0 ms (upload)';
+      $('latDetail').textContent = `Detect: ${j.ms_det} ms · Intent: ${j.ms_intent} ms · Chụp cam: ${capPart} · End-to-End: ${e2eMs} ms`;
+
+      const tbody = $('list');
+      tbody.innerHTML = (j.dets && j.dets.length) ? '' : '<tr><td colspan="3">Không phát hiện đối tượng</td></tr>';
+      (j.dets || []).forEach((d, idx) => {
+        const tr = tbody.insertRow();
+        tr.insertCell().textContent = idx + 1;
+        tr.insertCell().textContent = d.c;
+        tr.insertCell().textContent = d.s.toFixed(3);
+      });
+
+      historyLog.unshift({
+        idx: historyLog.length + 1,
+        src: srcTag,
+        q: questionText || '(trống)',
+        ans: j.answer || '–',
+        intent: j.intent || '–',
+        tot: totInfer,
+        e2e: e2eMs
+      });
+      $('histCount').textContent = historyLog.length;
+      $('hist').innerHTML = historyLog.slice(0, 12).map(h =>
+        `<div class="hist-item"><div><b>#${h.idx} [${h.src}]:</b> ${h.q}</div>` +
+        `<div style="color:var(--ok);font-weight:600">→ ${h.ans}</div>` +
+        `<div style="color:var(--mute);font-size:12px">[${h.intent}] Detect+Intent: ${h.tot} ms · E2E: ${h.e2e} ms</div></div>`
+      ).join('');
+    }
+
+    function startClock() {
+      tStart = performance.now();
+      $('stopwatch').textContent = '0.00 s';
+      timerId = setInterval(() => {
+        $('stopwatch').textContent = ((performance.now() - tStart) / 1000).toFixed(2) + ' s';
+      }, 40);
+    }
+    function stopClock() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+      const ms = Math.round(performance.now() - tStart);
+      $('stopwatch').textContent = (ms / 1000).toFixed(2) + ' s';
+      return ms;
+    }
+
+    async function runAskCamera() {
+      if (busy) return;
+      const qRaw = $('q').value.trim() || 'Liệt kê các loại đồ vật có trong ảnh';
+      $('q').value = qRaw;
+      busy = true;
+      $('runAsk').disabled = true; $('runUpload').disabled = true;
+      stopStream();
+      $('status').className = 'msg';
+      $('status').textContent = 'Đang chụp trực tiếp trên ESP32-S3 & suy luận...';
+      startClock();
+
+      try {
+        const qAscii = toAsciiQuery(qRaw);
+        const r = await fetch('/ask', { method: 'POST', body: qAscii });
+        if (!r.ok) throw new Error(await r.text());
+        const j = await r.json();
+        const e2eMs = stopClock();
+
+        let snap = null;
+        try {
+          const jr = await fetch(`/last.jpg?t=${Date.now()}`);
+          if (jr.ok) {
+            const blob = await jr.blob();
+            snap = new Image();
+            await new Promise((res, rej) => { snap.onload = res; snap.onerror = rej; snap.src = URL.createObjectURL(blob); });
+            showPreviewImage(snap);
+          }
+        } catch (_) { }
+
+        renderResult(j, e2eMs, qRaw, snap, 'CAM');
+        $('status').textContent = `Hoàn tất /ask trong ${(e2eMs / 1000).toFixed(2)}s (hạn mức 5.00s).`;
+        refreshStatus();
+      } catch (e) {
+        stopClock();
+        $('status').className = 'msg err';
+        $('status').textContent = 'Lỗi /ask: ' + e.message;
+      } finally {
+        busy = false;
+        $('runAsk').disabled = false;
+        if (uploadImg) $('runUpload').disabled = false;
+      }
+    }
+
+    async function runUploadedImage() {
+      if (busy || !uploadImg) return;
+      const qRaw = $('q').value.trim() || 'liet ke cac loai do vat co trong anh';
+      $('q').value = qRaw;
+      busy = true;
+      $('runAsk').disabled = true; $('runUpload').disabled = true;
+      stopStream();
+      $('status').className = 'msg';
+      $('status').textContent = 'Đang gửi nhanh ảnh nén 320×240 (~14 KB) lên ESP32-S3 & suy luận (/run)...';
+      startClock();
+      try {
+        const oc = document.createElement('canvas'); oc.width = W; oc.height = H;
+        const octx = oc.getContext('2d'); octx.drawImage(uploadImg, 0, 0, W, H);
+        const jpgBlob = await new Promise(res => oc.toBlob(res, 'image/jpeg', 0.92));
+        const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+        const qBytes = new TextEncoder().encode(toAsciiQuery(qRaw));
+        const body = new Uint8Array(2 + qBytes.length + jpgBytes.length);
+        body[0] = (qBytes.length >> 8) & 0xff;
+        body[1] = qBytes.length & 0xff;
+        body.set(qBytes, 2);
+        body.set(jpgBytes, 2 + qBytes.length);
+
+        const r = await fetch('/run', { method: 'POST', body });
+        if (!r.ok) throw new Error(await r.text());
+        const j = await r.json();
+        const e2eMs = stopClock();
+        renderResult(j, e2eMs, qRaw, uploadImg, 'UPLOAD');
+        $('status').textContent = `Hoàn tất /run trên ESP32-S3 trong ${(e2eMs / 1000).toFixed(2)}s (Detect+Intent: ${j.ms_total} ms).`;
+        refreshStatus();
+      } catch (e) {
+        stopClock();
+        $('status').className = 'msg err';
+        $('status').textContent = 'Lỗi /run: ' + e.message;
+      } finally {
+        busy = false;
+        $('runAsk').disabled = false;
+        if (uploadImg) $('runUpload').disabled = false;
+      }
+    }
+
+    $('runAsk').onclick = runAskCamera;
+    $('runUpload').onclick = runUploadedImage;
+    $('q').onkeydown = e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (uploadImg) runUploadedImage();
+        else runAskCamera();
+      }
+    };
+
+    async function refreshStatus() {
+      try {
+        const r = await fetch('/status');
+        if (!r.ok) return;
+        const s = await r.json();
+        $('tele').innerHTML =
+          `<span><b>${s.mode || 'AP'}</b>: ${s.ssid} (CH ${s.channel})</span>` +
+          `<span>IP: <b>${s.ip || location.hostname}</b></span>` +
+          `<span>RSSI: <b>${s.sta_rssi ? s.sta_rssi + ' dBm' : '–'}</b></span>` +
+          `<span>NET: <b>${s.net_w}×${s.net_h} R=${s.dfl_r}</b></span>` +
+          `<span>SRAM: <b>${Math.round(s.heap_internal_free / 1024)} KB</b></span>`;
+        $('modeFoot').textContent = `Đội: Gehihi · Chế độ hiện tại: ${s.mode || 'AP'} (${s.ip || location.hostname})`;
+        $('paramFoot').textContent =
+          `Detect params: ${s.det_params.parameters.toLocaleString()} (state_dict: ${s.det_params.state_dict.toLocaleString()}, tflite: ${s.det_params.tflite.toLocaleString()}) · ` +
+          `Intent params: ${s.txt_params.toLocaleString()} · Tổng: ${s.total_params.toLocaleString()} / 400,000`;
+      } catch (_) { }
+    }
+    refreshStatus();
+  </script>
+</body>
+
+</html>

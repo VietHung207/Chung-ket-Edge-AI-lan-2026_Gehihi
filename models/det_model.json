@@ -1,0 +1,83 @@
+{
+  "backend": "keras_nhwc_fused",
+  "net_w": 384,
+  "net_h": 288,
+  "lb_scale": 1.2,
+  "lb_nw": 384,
+  "lb_nh": 288,
+  "lb_pad_left": 0,
+  "lb_pad_top": 0,
+  "dfl_r": 16,
+  "act": "relu6",
+  "num_calib_images": 500,
+  "params": {
+    "parameters": 182782,
+    "state_dict_all": 186084,
+    "state_dict_float": 186030,
+    "fused_bn_weights_bias": 181158
+  },
+  "tflite_weights": {
+    "exists": true,
+    "file_kb": 273.87,
+    "num_tensors_total": 225,
+    "weight_bias_tensors": 122,
+    "weight_bias_elements": 181186
+  },
+  "tflite_io": {
+    "ops": [
+      "ADD",
+      "CONCATENATION",
+      "CONV_2D",
+      "DEPTHWISE_CONV_2D",
+      "MAX_POOL_2D",
+      "PAD",
+      "RESIZE_NEAREST_NEIGHBOR",
+      "STRIDED_SLICE"
+    ],
+    "unsupported_ops": [],
+    "input_shape": [
+      1,
+      288,
+      384,
+      3
+    ],
+    "input_dtype": "int8",
+    "input_quant": [
+      0.003921568859368563,
+      -128
+    ],
+    "output_shapes": [
+      [
+        1,
+        36,
+        48,
+        7
+      ],
+      [
+        1,
+        18,
+        24,
+        7
+      ],
+      [
+        1,
+        36,
+        48,
+        64
+      ],
+      [
+        1,
+        18,
+        24,
+        64
+      ]
+    ],
+    "output_elem_counts": [
+      12096,
+      3024,
+      110592,
+      27648
+    ],
+    "unique_4_outputs": true
+  }
+}

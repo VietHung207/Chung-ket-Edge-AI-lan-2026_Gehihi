@@ -1,0 +1,32 @@
+{
+  "team": "Gehihi",
+  "det_tflite_params": 181186,
+  "det_tflite_kb": 273.87,
+  "det_ops": [
+    "ADD",
+    "CONCATENATION",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "MAX_POOL_2D",
+    "PAD",
+    "RESIZE_NEAREST_NEIGHBOR",
+    "STRIDED_SLICE"
+  ],
+  "intent_tflite_params": 87949,
+  "intent_tflite_kb": 102.79,
+  "intent_ops": [
+    "CONCATENATION",
+    "CONV_2D",
+    "FULLY_CONNECTED",
+    "GATHER",
+    "REDUCE_MAX",
+    "RESHAPE"
+  ],
+  "total_tflite_params": 269135,
+  "limit_per_model": 200000,
+  "limit_total": 400000,
+  "merged_bin_mb": 1.57,
+  "offline_softap_verified": true,
+  "ov7670_pinout_verified": true,
+  "status": "PASS_100_PERCENT"
+}

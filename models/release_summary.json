@@ -1,0 +1,220 @@
+{
+  "params_3way": {
+    "parameters": 182782,
+    "state_dict_all": 186084,
+    "state_dict_float": 186030,
+    "fused_bn_weights_bias": 181158
+  },
+  "thresholds": [
+    0.432,
+    0.35,
+    0.368,
+    0.386,
+    0.382,
+    0.496,
+    0.391
+  ],
+  "val_table_int8": {
+    "tflite": "C:\\EdgeAI_v4_release\\det_model.tflite",
+    "eval_dir": "C:\\EdgeAI_v2_local\\_scratch\\data_final\\val_ovsim_v3",
+    "net_wh": [
+      384,
+      288
+    ],
+    "dfl_r": 16,
+    "thresholds": [
+      0.432,
+      0.35,
+      0.368,
+      0.386,
+      0.382,
+      0.496,
+      0.391
+    ],
+    "mAP50": 0.7545,
+    "mAP50_95": 0.6301,
+    "AP50_per_class": {
+      "bottle": 0.6642,
+      "cup": 0.7184,
+      "phone": 0.6915,
+      "book": 0.745,
+      "mouse": 0.8352,
+      "box": 0.9032,
+      "toy_car": 0.7242
+    },
+    "deployment": {
+      "num_images": 1000,
+      "precision_tiebreak1": 0.8191,
+      "recall": 0.6503,
+      "f1": 0.725,
+      "count_acc_active_pairs": 0.4897,
+      "scene_exact_count_acc": 0.436,
+      "list_exact_acc": 0.436,
+      "location_3x3_acc": 0.522
+    },
+    "subsets": {}
+  },
+  "val_closeup_int8": {
+    "tflite": "C:\\EdgeAI_v4_release\\det_model.tflite",
+    "eval_dir": "C:\\EdgeAI_v2_local\\_scratch\\data_final\\val_closeup_v4",
+    "net_wh": [
+      384,
+      288
+    ],
+    "dfl_r": 16,
+    "thresholds": [
+      0.432,
+      0.35,
+      0.368,
+      0.386,
+      0.382,
+      0.496,
+      0.391
+    ],
+    "mAP50": 0.7642,
+    "mAP50_95": 0.6617,
+    "AP50_per_class": {
+      "bottle": 0.6765,
+      "cup": 0.7888,
+      "phone": 0.73,
+      "book": 0.7524,
+      "mouse": 0.7528,
+      "box": 0.8349,
+      "toy_car": 0.8141
+    },
+    "deployment": {
+      "num_images": 320,
+      "precision_tiebreak1": 0.8051,
+      "recall": 0.6709,
+      "f1": 0.7319,
+      "count_acc_active_pairs": 0.5562,
+      "scene_exact_count_acc": 0.55,
+      "list_exact_acc": 0.55,
+      "location_3x3_acc": 0.6091
+    },
+    "subsets": {}
+  },
+  "val_combined_int8": {
+    "tflite": "C:\\EdgeAI_v4_release\\det_model.tflite",
+    "eval_dir": "C:\\EdgeAI_v2_local\\_scratch\\data_final\\val_ovsim_v4",
+    "net_wh": [
+      384,
+      288
+    ],
+    "dfl_r": 16,
+    "thresholds": [
+      0.475,
+      0.3,
+      0.35,
+      0.375,
+      0.35,
+      0.525,
+      0.375
+    ],
+    "mAP50": 0.7555,
+    "mAP50_95": 0.6339,
+    "AP50_per_class": {
+      "bottle": 0.6655,
+      "cup": 0.7286,
+      "phone": 0.6976,
+      "book": 0.7452,
+      "mouse": 0.8229,
+      "box": 0.8937,
+      "toy_car": 0.7352
+    },
+    "deployment": {
+      "num_images": 1320,
+      "precision_tiebreak1": 0.8201,
+      "recall": 0.656,
+      "f1": 0.7289,
+      "count_acc_active_pairs": 0.5064,
+      "scene_exact_count_acc": 0.4644,
+      "list_exact_acc": 0.4644,
+      "location_3x3_acc": 0.5431
+    },
+    "subsets": {}
+  },
+  "det_meta": {
+    "backend": "keras_nhwc_fused",
+    "net_w": 384,
+    "net_h": 288,
+    "lb_scale": 1.2,
+    "lb_nw": 384,
+    "lb_nh": 288,
+    "lb_pad_left": 0,
+    "lb_pad_top": 0,
+    "dfl_r": 16,
+    "act": "relu6",
+    "num_calib_images": 500,
+    "params": {
+      "parameters": 182782,
+      "state_dict_all": 186084,
+      "state_dict_float": 186030,
+      "fused_bn_weights_bias": 181158
+    },
+    "tflite_weights": {
+      "exists": true,
+      "file_kb": 273.87,
+      "num_tensors_total": 225,
+      "weight_bias_tensors": 122,
+      "weight_bias_elements": 181186
+    },
+    "tflite_io": {
+      "ops": [
+        "ADD",
+        "CONCATENATION",
+        "CONV_2D",
+        "DEPTHWISE_CONV_2D",
+        "MAX_POOL_2D",
+        "PAD",
+        "RESIZE_NEAREST_NEIGHBOR",
+        "STRIDED_SLICE"
+      ],
+      "unsupported_ops": [],
+      "input_shape": [
+        1,
+        288,
+        384,
+        3
+      ],
+      "input_dtype": "int8",
+      "input_quant": [
+        0.003921568859368563,
+        -128
+      ],
+      "output_shapes": [
+        [
+          1,
+          36,
+          48,
+          7
+        ],
+        [
+          1,
+          18,
+          24,
+          7
+        ],
+        [
+          1,
+          36,
+          48,
+          64
+        ],
+        [
+          1,
+          18,
+          24,
+          64
+        ]
+      ],
+      "output_elem_counts": [
+        12096,
+        3024,
+        110592,
+        27648
+      ],
+      "unique_4_outputs": true
+    }
+  }
+}

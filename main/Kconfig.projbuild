@@ -1,0 +1,52 @@
+menu "ESP32-S3 Infer (Gehihi Final)"
+
+config WIFI_STA_SSID
+    string "Wi-Fi Router SSID for LAN testing (leave empty for pure Competition SoftAP)"
+    default ""
+
+config WIFI_STA_PASSWORD
+    string "Wi-Fi Router Password"
+    default ""
+
+config WIFI_TX_POWER_QDBM
+    int "Wi-Fi Max TX Power in 0.25 dBm units (56 = 14 dBm for rock-solid DevKitC LDO stability)"
+    range 32 80
+    default 56
+
+config AP_SSID
+    string "Wi-Fi SoftAP SSID"
+    default "GEHIHI-EDGE"
+
+config AP_APPEND_MAC
+    bool "Append last 2 MAC bytes (-XXYY) to SSID"
+    default n
+
+config AP_PASSWORD
+    string "Wi-Fi SoftAP WPA2 Password (>= 8 chars)"
+    default "Gehihi2026!"
+
+config AP_AUTO_CHANNEL
+    bool "Auto-scan channels 1/6/11 at boot and pick cleanest channel"
+    default y
+
+config AP_CHANNEL_FALLBACK
+    int "Fallback / fixed Wi-Fi channel (1..13)"
+    range 1 13
+    default 11
+
+config CAM_XCLK_MHZ
+    int "OV7670 XCLK (MHz)"
+    range 5 20
+    default 10
+
+config CAM_CLKRC
+    int "OV7670 CLKRC prescaler (FPS = max / (val + 1))"
+    range 0 31
+    default 1
+
+config CAM_JPEG_QUALITY
+    int "JPEG quality stream/last.jpg (5..63, lower = higher quality)"
+    range 5 63
+    default 12
+
+endmenu

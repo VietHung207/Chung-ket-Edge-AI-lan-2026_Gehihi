@@ -1,0 +1,10 @@
+build/
+dist/
+managed_components/
+sdkconfig
+sdkconfig.old
+.cache/
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
